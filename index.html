@@ -1,0 +1,332 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>For My Maxi ❤️</title>
+    <meta name="description" content="A little something I want the world to know.">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>❤️</text></svg>">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Floating Music Player -->
+    <button id="music-toggle" class="music-control" aria-label="Toggle background music">
+        <i data-lucide="music" class="music-icon" aria-hidden="true"></i>
+        <span>Our Song</span>
+    </button>
+
+    <!-- Global Cinematic Particles -->
+    <div id="particle-canvas" class="particle-container" aria-hidden="true"></div>
+    <div id="transition-overlay" class="hidden" aria-hidden="true"></div>
+
+    <main id="app-container">
+        
+        <!-- INTRO -->
+        <section id="intro-screen" class="screen active" aria-label="Welcome">
+            <div class="intro-content">
+                <p class="intro-line serif text-reveal">Some things are easier to build than to say...</p>
+                <p class="intro-line serif text-reveal" style="margin-top: 2rem;">For someone very special.</p>
+                <h1 class="intro-title script text-reveal">My Maxi ❤️</h1>
+                <button id="btn-enter" class="elegant-btn fade-in" aria-label="Come closer">
+                    <span>Come closer</span>
+                    <i data-lucide="heart" class="icon-small" aria-hidden="true"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- PATH SELECTION -->
+        <section id="path-selection" class="screen hidden" aria-label="Select your path">
+            <div class="selection-container">
+                <button class="door-card envelope-style" id="path-public" aria-label="View public dedication">
+                    <i data-lucide="globe" class="door-icon" aria-hidden="true"></i>
+                    <h2 class="serif">For The World 🌍</h2>
+                    <p class="sans">A little something I want the world to know.</p>
+                </button>
+                <button class="door-card envelope-style" id="path-private" aria-label="Enter private area">
+                    <i data-lucide="mail-heart" class="door-icon" aria-hidden="true"></i>
+                    <h2 class="serif">For My Maxi 💌</h2>
+                    <p class="sans">Some things are only meant for you.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- PUBLIC EXPERIENCE -->
+        <section id="public-experience" class="screen hidden" aria-label="Public Declaration">
+            <div class="content-wrapper scroll-reveal-container">
+                <header class="section-header scroll-item">
+                    <h2 class="serif glow-text">A Love Worth Protecting</h2>
+                    <p class="sans subtitle">I am incredibly proud of the girl behind this page.</p>
+                </header>
+                
+                <div class="card-grid">
+                    <article class="letter-card interactive-card envelope-style scroll-item" tabindex="0" role="button">
+                        <i data-lucide="sparkles" class="card-icon" aria-hidden="true"></i>
+                        <h3 class="serif">To Everyone Who Found This</h3>
+                        <div class="card-content hidden">
+                            <p class="serif letter-text">There is a woman in my life who deserves to know she is chosen, valued, and deeply loved. This page is simply a public reflection of a very private appreciation.</p>
+                        </div>
+                    </article>
+
+                    <article class="letter-card interactive-card envelope-style scroll-item" tabindex="0" role="button">
+                        <i data-lucide="sun" class="card-icon" aria-hidden="true"></i>
+                        <h3 class="serif">My Sunshine</h3>
+                        <div class="card-content hidden">
+                            <p class="serif letter-text">She brings warmth to my quietest days. She is my peace, my favorite conversation, and the person who makes the heavy days feel a little lighter.</p>
+                        </div>
+                    </article>
+
+                    <article class="letter-card interactive-card envelope-style scroll-item" tabindex="0" role="button">
+                        <i data-lucide="heart" class="card-icon" aria-hidden="true"></i>
+                        <h3 class="serif">Why She Matters</h3>
+                        <div class="card-content hidden">
+                            <p class="serif letter-text">I haven't always been perfect, but I am committed to being better for her. True love isn't just about how you feel; it's about how you show up.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="public-finale scroll-item">
+                    <p class="script finale-name">Her name is Maxi. ❤️</p>
+                    <button class="back-btn sans btn-return" aria-label="Return to paths">Return</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PASSWORD GATE -->
+        <section id="password-gate" class="screen hidden" aria-label="Private Login">
+            <div class="gate-content letter-card envelope-style">
+                <div class="lock-container">
+                    <i data-lucide="lock" class="lock-icon" id="gate-lock-icon" aria-hidden="true"></i>
+                </div>
+                <h2 class="serif">This little place is only for one person.</h2>
+                <p class="sans" style="margin-bottom: 2rem;">If you know who you are... you know what to type.</p>
+                
+                <div class="input-wrapper">
+                    <input type="password" id="secret-word" placeholder="Your name..." aria-label="Enter your name">
+                    <button id="btn-unlock" aria-label="Unlock"><i data-lucide="key" aria-hidden="true"></i></button>
+                </div>
+                <p id="password-error" class="error-msg script hidden" aria-live="polite">Not quite, my love... ❤️</p>
+                <button class="back-btn sans btn-return inline-return" aria-label="Go back">Go Back</button>
+            </div>
+        </section>
+
+        <!-- PRIVATE EXPERIENCE -->
+        <section id="private-experience" class="screen hidden" aria-label="Private Experience">
+            <div class="content-wrapper scroll-reveal-container">
+                
+                <!-- CINEMATIC PHOTO REVEAL SEQUENCE -->
+                <div id="photo-reveal-section" class="photo-reveal-wrapper">
+                    <h2 class="script glow-text title-large pr-text">For You, Nyaboke ❤️</h2>
+                    <h3 class="script glow-text pr-text" style="font-size: 3.5rem; margin-top: 1rem;">My Sunshine 🌹</h3>
+                    
+                    <div class="reveal-photo-frame pr-photo">
+                        <img src="assets/images/maxi.jpg" alt="My Maxi" class="maxi-portrait" onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';">
+                        <div id="photo-fallback" class="hidden fallback-frame">
+                            <i data-lucide="image" class="placeholder-icon"></i>
+                            <p class="sans">assets/images/maxi.jpg</p>
+                            <p class="sans" style="font-size:0.8rem; opacity:0.6;">(Place photo here to reveal)</p>
+                        </div>
+                    </div>
+                    
+                    <p class="serif text-dark pr-text" style="font-size: 1.8rem; margin-top: 2rem;">There she is...</p>
+                    <p class="serif text-dark pr-text" style="font-size: 1.6rem; opacity: 0.8; margin-top: 0.5rem;">The girl this little corner of the internet was built for.</p>
+                </div>
+
+                <!-- PRIVATE DASHBOARD -->
+                <div id="private-dashboard" class="hidden">
+                    <header class="private-header scroll-item">
+                        <p class="serif subtitle" style="font-size: 1.5rem; margin-bottom: 4rem;">Take your time. ✨</p>
+                    </header>
+
+                    <div class="soothing-word-container" aria-hidden="true"><p class="script soothing-word">My love.</p></div>
+
+                    <div class="card-grid">
+                        <!-- CARD 1: THE APOLOGY -->
+                        <article class="letter-card interactive-card private-card envelope-style scroll-item" tabindex="0" role="button">
+                            <i data-lucide="mail-open" class="card-icon accent" aria-hidden="true"></i>
+                            <h3 class="serif">What I Need To Tell You</h3>
+                            <p class="sans teaser">Open this first.</p>
+                            <div class="card-content hidden">
+                                <p class="serif letter-text">I need to tell you something I should have understood sooner.</p>
+                                <p class="serif letter-text">You were not angry simply because I was using a laptop. You were hurt because I kept choosing the laptop over being present with you. And it wasn't once. It happened repeatedly.</p>
+                                <p class="serif letter-text">I became so absorbed in building systems that I forgot that while I was building things on a screen, there was someone beside me who also deserved my time.</p>
+                                <p class="serif letter-text">I understand that now. I am sorry.</p>
+                            </div>
+                        </article>
+
+                        <!-- CARD 2: WHAT I LEARNED -->
+                        <article class="letter-card interactive-card private-card envelope-style scroll-item" tabindex="0" role="button">
+                            <i data-lucide="book-open" class="card-icon accent" aria-hidden="true"></i>
+                            <h3 class="serif">What I Learned</h3>
+                            <p class="sans teaser">Realizations & Intentions.</p>
+                            <div class="card-content hidden">
+                                <p class="serif letter-text">I learned that being busy does not automatically make neglect acceptable.</p>
+                                <p class="serif letter-text">Building systems matters to me. Coding matters to me. My work matters to me. But the people I love matter more.</p>
+                                <p class="serif letter-text">I should never have made you compete with my laptop for my attention. The lesson is not to stop building. The lesson is to learn how to build without losing the person I love along the way.</p>
+                            </div>
+                        </article>
+
+                        <!-- CARD 3: CHIPS & KUKU -->
+                        <article class="letter-card interactive-card private-card envelope-style scroll-item" tabindex="0" role="button">
+                            <i data-lucide="utensils" class="card-icon accent" aria-hidden="true"></i>
+                            <h3 class="serif">The Chips & Kuku Dept. 🍟🍗</h3>
+                            <p class="sans teaser">A very playful matter.</p>
+                            <div class="card-content hidden">
+                                <p class="serif letter-text">Some relationships have complicated love languages. Ours might occasionally just be chips and kuku.</p>
+                                <p class="serif letter-text">I've always loved your unapologetic taste for it. There is something incredibly beautiful and genuine about how much you enjoy it, and sharing those simple, honest meals with you has given me some of my absolute favorite memories of us.</p>
+                                <p class="serif letter-text">No matter how serious things get, I will never forget our shared dedication to proper food. Whether it's a random food date or just a simple moment together, it's those little things that make you, you. 💕</p>
+                            </div>
+                        </article>
+
+                        <!-- CARD 4: QUIET DAYS -->
+                        <article class="letter-card interactive-card private-card envelope-style scroll-item" tabindex="0" role="button">
+                            <i data-lucide="home" class="card-icon accent" aria-hidden="true"></i>
+                            <h3 class="serif">For Our Quiet Days 🏡</h3>
+                            <p class="sans teaser">Indoors & Outdoors.</p>
+                            <div class="card-content hidden">
+                                <p class="serif letter-text">I love the days we step out and explore, but I equally cherish the days we stay completely indoors, just talking, laughing, and being present.</p>
+                                <p class="serif letter-text">I don't need every moment with you to be spectacular. Sometimes I just want to sit with you. Talk. Laugh. Eat. Watch something. Go outside. Stay inside.</p>
+                                <p class="serif letter-text">And actually be there.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="soothing-word-container" aria-hidden="true"><p class="script soothing-word">My baby girl.</p></div>
+
+                    <div class="card-grid">
+                        <!-- CARD 5: THINGS I LOVE -->
+                        <article class="letter-card interactive-card private-card envelope-style scroll-item" tabindex="0" role="button">
+                            <i data-lucide="heart" class="card-icon accent" aria-hidden="true"></i>
+                            <h3 class="serif">The Things I Love About You</h3>
+                            <p class="sans teaser">Why you matter to me.</p>
+                            <div class="card-content hidden">
+                                <p class="serif letter-text">I love your presence in my life and the warmth you bring to my quietest days.</p>
+                                <p class="serif letter-text">I love the sweetness of your words and the gentle, comforting smoothness of your voice when it's just the two of us.</p>
+                                <p class="serif letter-text">I love the softness of your kisses, and how a single smile from you can instantly brighten my entire day.</p>
+                                <p class="serif letter-text">You make me feel a kind of peace I didn't know I was searching for, grounding me in a way that only my Maxi can.</p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="soothing-word-container" aria-hidden="true"><p class="script soothing-word">Together.</p></div>
+
+                    <!-- CARD 6: PHOTO FRAME (FUTURE) -->
+                    <div class="photo-section private-card scroll-item">
+                        <h3 class="serif glow-text">The Memories We Haven't Photographed Yet</h3>
+                        <div class="empty-photo-frame" aria-label="An empty photograph frame">
+                            <div class="empty-frame-inner">
+                                <i data-lucide="camera" class="placeholder-icon" aria-hidden="true"></i>
+                                <p class="serif text-dark" style="font-size: 1.6rem;">We don't have enough pictures together yet...</p>
+                                <p class="serif text-dark" style="opacity: 0.8; font-size: 1.3rem; margin-top: 1rem;">Maybe that's because some of our best moments were never meant for a camera.</p>
+                                <p class="serif text-dark" style="opacity: 0.8; font-size: 1.3rem;">And maybe the next ones should be.</p>
+                                <p class="script text-wine" style="font-size: 2.8rem; margin-top: 2rem;">Let's change that. 📸❤️</p>
+                            </div>
+                        </div>
+                        
+                        <ul class="future-moments-list" aria-label="Future memories to make">
+                            <li class="future-moment-tag sans">chips & kuku somewhere new 🍟🍗</li>
+                            <li class="future-moment-tag sans">a random evening out 🌙</li>
+                            <li class="future-moment-tag sans">a lazy day indoors 🏡</li>
+                            <li class="future-moment-tag sans">a silly picture 📸</li>
+                            <li class="future-moment-tag sans">a memory we actually get to keep ❤️</li>
+                        </ul>
+                        <p class="serif text-dark" style="margin-top: 2rem; font-style: italic; opacity: 0.7;">This space is waiting for our first picture.</p>
+                    </div>
+
+                    <div class="soothing-word-container" aria-hidden="true"><p class="script soothing-word">Listen.</p></div>
+
+                    <!-- CARD 7: YOUTUBE VIDEO MOMENT -->
+                    <div class="video-section-wrapper private-card scroll-item" id="youtube-love-moment">
+                        <header class="video-header">
+                            <div class="video-intro-text">
+                                <p class="script text-wine" style="font-size: 4rem; margin-bottom: 2rem; text-shadow: 0 1px 2px rgba(255,255,255,0.8);">Maxi... 🌹</p>
+                                <p class="serif letter-text">There are some things I couldn't say properly when I should have.</p>
+                                <p class="serif letter-text">Some things are easier to feel than to explain.</p>
+                                <p class="serif letter-text" style="margin-top: 1.5rem;">So for a few minutes...</p>
+                                <p class="serif letter-text">Forget the cards.</p>
+                                <p class="serif letter-text">Forget the website.</p>
+                                <p class="serif letter-text" style="margin-top: 1.5rem;">Just listen.</p>
+                                <p class="serif letter-text">And imagine me sitting right beside you. ❤️</p>
+                            </div>
+                        </header>
+                        
+                        <div class="glass-card video-card envelope-style">
+                            <div class="responsive-video-container" id="video-glow-wrapper">
+                                <div id="youtube-player"></div>
+                            </div>
+                        </div>
+
+                        <div id="video-outro" class="hidden video-outro-text">
+                            <p class="serif letter-text">And if you made it this far...</p>
+                            <p class="serif letter-text">Thank you for listening.</p>
+                            <p class="serif letter-text" style="margin-top: 1.5rem;">Maybe a song can never say everything that a heart wants to say.</p>
+                            <p class="serif letter-text">But I hope, somewhere between the words and the music...</p>
+                            <p class="serif letter-text">you felt what I've been trying to tell you.</p>
+                            <p class="serif letter-text" style="margin-top: 1.5rem;">I never stopped loving you.</p>
+                            <p class="serif letter-text">I just had to learn that loving you also means making time for you. ❤️</p>
+                            <p class="serif letter-text" style="margin-top: 2rem;">Somewhere along the way, I became so busy building my world...</p>
+                            <p class="serif letter-text">...that I forgot to stop and be present with the person who mattered inside it.</p>
+                            <p class="serif letter-text" style="margin-top: 1.5rem;">And I'm sorry, Maxi. 🌹</p>
+                        </div>
+                    </div>
+
+                    <div class="soothing-word-container" aria-hidden="true"><p class="script soothing-word">Always.</p></div>
+
+                    <!-- CARD 8: FINAL LETTER -->
+                    <article class="letter-card interactive-card private-card finale-card envelope-style scroll-item" data-type="finale" tabindex="0" role="button" aria-label="Open final letter">
+                        <i data-lucide="heart-handshake" class="card-icon accent" aria-hidden="true"></i>
+                        <h3 class="serif">One Last Thing, Maxi...</h3>
+                        <p class="sans teaser">My invitation.</p>
+                        <div class="card-content hidden letter-layout">
+                            <p class="serif letter-text">Dear Maxi,</p>
+                            <p class="serif letter-text">I know I hurt you. I understand why you became tired of it. I understand why you thought this could not work.</p>
+                            <p class="serif letter-text">I am not writing this to argue with how you felt. I am writing because I finally understood what you were trying to tell me.</p>
+                            <p class="serif letter-text">I gave too much of myself to my systems and not enough of myself to you.</p>
+                            <p class="serif letter-text">I cannot change the moments that already happened. But I can change what I do with the moments that come next.</p>
+                            <p class="serif letter-text">If you are willing, I want to learn how to love you with more presence. I want my laptop to remain a tool. Not a wall between us.</p>
+                            <p class="serif letter-text">I promise to choose us. To hold you closer, to listen longer, and to make sure you never have to wonder if you are my priority.</p>
+                            <p class="serif letter-text">You are my home, Nyaboke. Whenever you read this, I want you to feel exactly how much you are deeply, truly loved—today and always.</p>
+                            <div class="signature">
+                                <p class="script">Always yours,</p>
+                                <p class="serif">Mark ❤️</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- PEACEFUL ENDING -->
+                    <div class="closing-section" id="story-ending">
+                        <h2 class="script glow-text title-large closing-text">My Maxi ❤️</h2>
+                        <p class="serif letter-text closing-text" style="margin-top: 1.5rem;">Whatever happens next...</p>
+                        <p class="serif letter-text closing-text">You will always know that this was made with love.</p>
+                        <p class="serif letter-text closing-text" style="margin-top: 2rem; font-size: 2rem;" aria-hidden="true">🌹</p>
+                        <p class="script text-wine closing-text" style="font-size: 2.8rem; margin-top: 1rem;">Until our next chapter.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CRITICAL MODAL POSITION - Placed outside of #app-container -->
+    <div id="letter-modal" class="hidden" aria-modal="true" role="dialog" aria-label="Opened Letter">
+        <div class="modal-backdrop" aria-hidden="true"></div>
+        <div class="letter-container">
+            <button id="modal-close" aria-label="Close Letter"><i data-lucide="x" aria-hidden="true"></i></button>
+            <div id="modal-paper" class="paper-texture">
+                <div class="decorative-corner top-left" aria-hidden="true">🌹</div>
+                <div class="decorative-corner bottom-right" aria-hidden="true">✨</div>
+                <div id="modal-body" class="letter-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="node_modules/lucide/dist/umd/lucide.min.js"></script>
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <script src="node_modules/lenis/dist/lenis.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
